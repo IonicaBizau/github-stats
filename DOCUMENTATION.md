@@ -49,3 +49,19 @@ Stringifies the statistics.
 #### Params
 - **Function** `callback`: The callback function.
 
+
+### `toJSON(callback)`
+Fetches the raw statistics (without rendering them for the terminal), so
+they can be visualized in other ways (e.g. charts or images).
+
+The callback is called with `null`, an object containing the `cal`, `repo`
+and/or `user` fields (only the enabled ones which were fetched successfully)
+and an array of warnings (the errors of the failed requests):
+
+ - `cal` (Object): The calendar data, as returned by `ghcal`.
+ - `repo` (Array): The repository languages, as returned by `gh-polyglot`.
+ - `user` (Array): The user languages, as returned by `gh-polyglot`.
+
+#### Params
+- **Function** `callback`: The callback function.
+
